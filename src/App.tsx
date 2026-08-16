@@ -32,7 +32,8 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+
+      <BrowserRouter basename="/inventoryasset">
         <AuthProvider>
           <Routes>
             <Route path="/" element={<LandingPage />} />
@@ -43,6 +44,7 @@ const App = () => (
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/features" element={<Features />} />
             <Route path="/install" element={<Install />} />
+
             <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/inventory" element={<Inventory />} />
@@ -53,11 +55,14 @@ const App = () => (
               <Route path="/profile" element={<Profile />} />
               <Route path="/locations" element={<Locations />} />
             </Route>
+
             <Route path="*" element={<NotFound />} />
           </Routes>
+
           <OfflineIndicator />
         </AuthProvider>
-      <BrowserRouter basename="/inventoryasset">
+      </BrowserRouter>
+
     </TooltipProvider>
   </QueryClientProvider>
 );
