@@ -57,7 +57,7 @@ const App = () => (
           </Routes>
           <OfflineIndicator />
         </AuthProvider>
-      </BrowserRouter>
+      <BrowserRouter basename="/inventoryasset">
     </TooltipProvider>
   </QueryClientProvider>
 );
